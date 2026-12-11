@@ -235,11 +235,12 @@ internal class FeedConnection
                 if (browser?.Request.IsHttps == true && uri.Scheme == Uri.UriSchemeHttp)
                     request.Headers.TryAddWithoutValidation("X-Forwarded-Proto", Uri.UriSchemeHttps);
                 ForwardedForHandler.AddBrowserAddress(request, browser);
-            }
 
-            StringValues? cookies = browser?.Request.Headers.Cookie;
-            if (forwardCookies && cookies is { Count: > 0 })
-                request.Headers.TryAddWithoutValidation("Cookie", cookies.ToString());
+                // The browser's cookies, like the secret, only go to the feed hosted with the website.
+                StringValues? cookies = browser?.Request.Headers.Cookie;
+                if (forwardCookies && cookies is { Count: > 0 })
+                    request.Headers.TryAddWithoutValidation("Cookie", cookies.ToString());
+            }
 
             return base.SendAsync(request, cancellationToken);
         }

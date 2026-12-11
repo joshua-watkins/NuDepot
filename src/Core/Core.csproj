@@ -16,9 +16,9 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="NuGet.Packaging" Version="7.9.0" />
+		<PackageReference Include="NuGet.Packaging" Version="8.0.1" />
 		<!-- NuGet.Packaging references a vulnerable 8.0.1. -->
-		<PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.15" />
+		<PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.16" />
 	</ItemGroup>
 
 	<ItemGroup>

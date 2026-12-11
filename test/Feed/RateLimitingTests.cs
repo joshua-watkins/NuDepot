@@ -143,6 +143,18 @@ public sealed class RateLimitingTests(ITestOutputHelper output) : IDisposable
     }
 
     [Fact]
+    public async Task ATrailingSlashDoesNotGetAroundTheAccountLimit()
+    {
+        NuDepotTestApplication app = CreateApp(new() { ["RateLimiting:AccountRequestLimit"] = "2" }, users: true);
+
+        // Routing matches the path with a trailing slash too, so it counts against the same limit.
+        Assert.Equal(StatusCodes.Status400BadRequest, await SignInOptionsStatusAsync(app, Client, "/api/account/signin/options/"));
+        Assert.Equal(StatusCodes.Status400BadRequest, await SignInOptionsStatusAsync(app, Client, "/API/Account/SignIn/Options/"));
+        Assert.Equal(StatusCodes.Status429TooManyRequests, await SignInOptionsStatusAsync(app, Client, "/api/account/signin/options/"));
+        Assert.Equal(StatusCodes.Status429TooManyRequests, await SignInOptionsStatusAsync(app, Client));
+    }
+
+    [Fact]
     public async Task AnonymousClientsCanBeLimitedTogether()
     {
         NuDepotTestApplication app = CreateApp(new()
@@ -288,12 +300,12 @@ public sealed class RateLimitingTests(ITestOutputHelper output) : IDisposable
         return false;
     }
 
-    private static async Task<int> SignInOptionsStatusAsync(NuDepotTestApplication app, string address)
+    private static async Task<int> SignInOptionsStatusAsync(NuDepotTestApplication app, string address, string path = "/api/account/signin/options")
     {
         HttpContext context = await app.Server.SendAsync(c =>
         {
             c.Request.Method = HttpMethods.Post;
-            c.Request.Path = "/api/account/signin/options";
+            c.Request.Path = path;
             c.Request.ContentType = "application/json";
             c.Request.Body = new MemoryStream(Encoding.UTF8.GetBytes("{\"userName\":\"nobody\"}"));
             c.Connection.RemoteIpAddress = IPAddress.Parse(address);

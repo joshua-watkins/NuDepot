@@ -296,9 +296,11 @@ internal sealed partial class FeedRateLimiter : IDisposable
         if (!HttpMethods.IsPost(request.Method))
             return false;
 
+        // Routing also matches the paths with a trailing slash, which mustn't get around the limit.
+        string? requestPath = request.Path.Value?.TrimEnd('/');
         foreach (string path in AccountPaths)
         {
-            if (string.Equals(request.Path.Value, path, StringComparison.OrdinalIgnoreCase))
+            if (string.Equals(requestPath, path, StringComparison.OrdinalIgnoreCase))
                 return true;
         }
 

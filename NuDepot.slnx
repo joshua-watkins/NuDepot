@@ -11,6 +11,7 @@
     <File Path="docs/NuGet_green.svg" />
     <File Path="docs/packageIcon.png" />
     <File Path="docs/README.md" />
+    <File Path="docs/using.md" />
   </Folder>
   <Folder Name="/docs/import/">
     <File Path="docs/import/local-feeds.md" />
@@ -18,8 +19,9 @@
     <File Path="docs/import/nugetserver.md" />
   </Folder>
   <Folder Name="/docs/installation/">
-    <File Path="docs/installation/iis-proxy.md" />
-    <File Path="docs/installation/local.md" />
+    <File Path="docs/installation/https.md" />
+    <File Path="docs/installation/linux.md" />
+    <File Path="docs/installation/windows.md" />
   </Folder>
   <Project Path="pub/Linux/Linux.csproj">
     <Platform Solution="*|x64" Project="x64" />
